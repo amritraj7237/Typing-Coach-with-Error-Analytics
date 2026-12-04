@@ -1,0 +1,54 @@
+name: KeyTrail checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Build and integration tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: keytrail_ci
+          POSTGRES_PASSWORD: disposable_ci
+          POSTGRES_DB: keytrail_ci
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U keytrail_ci -d keytrail_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Check JavaScript and prepare static assets
+        shell: bash
+        run: |
+          while IFS= read -r -d '' source_file; do
+            node --check "$source_file"
+          done < <(find dist -type f -name '*.js' -print0)
+          python scripts/prepare_vercel.py
+      - name: Test with SQLite
+        run: python -m unittest discover -s tests -v
+      - name: Test migrations and hosted API with PostgreSQL
+        env:
+          KEYTRAIL_TEST_DATABASE_URL: postgresql://keytrail_ci:disposable_ci@127.0.0.1:${{ job.services.postgres.ports[5432] }}/keytrail_ci
+        run: python -m unittest discover -s tests -p test_preview.py -v

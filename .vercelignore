@@ -1,0 +1,10 @@
+.git
+.venv
+.vercel
+.env
+.env.*
+var
+art
+tests
+public
+__pycache__

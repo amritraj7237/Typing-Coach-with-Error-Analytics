@@ -1,0 +1,308 @@
+/* The public chapters and the working pages share typography, color and art.
+   Only the public chapters use scroll snapping. */
+:root { --studio-inset: clamp(12px, 1.45vw, 28px); }
+
+main.shell:has(> .studio-page:not([hidden])) { width: 100%; padding-top: 0; }
+:root:has(.studio-page:not([hidden])) :is(.topbar, .site-footer) {
+  width: 100%;
+  padding-inline: var(--studio-inset);
+}
+.portal-link [data-icon="account"] { display: none; }
+
+.studio-page {
+  --studio-gap: clamp(12px, 1.7vw, 24px);
+  --studio-card-padding: var(--studio-inset);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  padding-bottom: clamp(28px, 5vw, 68px);
+}
+.studio-page > * { min-width: 0; }
+
+.studio-masthead {
+  --masthead-bg: #161816;
+  --masthead-ink: #f1f2eb;
+  --masthead-muted: #c5c8bd;
+  --masthead-accent: #e5fc49;
+  --ink: var(--masthead-ink);
+  --muted: var(--masthead-muted);
+  --accent: var(--masthead-accent);
+  --accent-ink: #17190d;
+  position: relative;
+  isolation: isolate;
+  margin-bottom: var(--studio-gap);
+  padding: clamp(24px, 5vh, 70px) var(--studio-inset);
+  border-block-end: 1px solid var(--line-strong);
+  background: var(--masthead-bg);
+  color: var(--masthead-ink);
+}
+.studio-masthead::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background: var(--masthead-art, linear-gradient(108deg, var(--masthead-bg) 35%, transparent 75%),
+    repeating-linear-gradient(127deg, transparent 0 70px, #ffffff14 71px 72px, transparent 73px 141px),
+    radial-gradient(ellipse at 84% 70%, #343d23, transparent 70%));
+}
+.studio-masthead-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--studio-gap);
+  min-width: 0;
+}
+.studio-masthead-inner > * { min-width: 0; max-width: 100%; }
+.studio-masthead h1 {
+  font: 900 clamp(2.55rem, 7.2vw, 7.1rem)/.89 var(--display);
+  letter-spacing: -.022em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.studio-masthead h1 em { color: var(--masthead-accent); font-style: italic; }
+.studio-masthead .eyebrow { margin-bottom: 9px; color: var(--masthead-accent); }
+.studio-masthead .studio-intro {
+  max-width: 54ch;
+  margin-top: clamp(8px, 1.3vw, 17px);
+  color: var(--masthead-muted);
+  font-size: clamp(.9rem, 1.3vw, 1.05rem);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.studio-masthead h1[tabindex="-1"]:focus { outline: none; }
+#practice-view .studio-masthead {
+  --masthead-art: linear-gradient(90deg, #161816 8%, #161816ed 35%, #16181671 70%, #16181638),
+    url("assets/keytrail-chapter-training.jpg") right 53% / cover;
+}
+#code-view .code-hero-mark {
+  align-self: center;
+  color: var(--masthead-accent);
+  background: #202719;
+  border-color: #d8fb3d54;
+  border-radius: 9px;
+}
+#lab-view .studio-masthead {
+  --masthead-art: linear-gradient(100deg, #161816 40%, transparent),
+    repeating-linear-gradient(132deg, transparent 0 56px, #ff7a5926 57px 58px, transparent 59px 111px),
+    radial-gradient(ellipse at 91% 100%, #4c2820, transparent 70%);
+}
+#progress-view .studio-masthead {
+  --masthead-art: linear-gradient(100deg, #161816 37%, transparent),
+    repeating-linear-gradient(0deg, transparent 0 25px, #e5fc4922 26px 27px, transparent 28px 52px),
+    radial-gradient(ellipse at 91% 90%, #37451f, transparent 68%);
+}
+#leaderboard-view .studio-masthead {
+  --masthead-bg: #dffc25;
+  --masthead-ink: #17190e;
+  --masthead-muted: #303711;
+  --masthead-accent: #343e0d;
+  --masthead-art: linear-gradient(90deg, #dffc25 8%, #dffc25ed 42%, #dffc2530 82%),
+    url("assets/keytrail-chapter-hero.jpg") right 55% / cover;
+  --accent: #181a12;
+  --accent-ink: #f0ff8e;
+}
+#leaderboard-view h1 { font-style: italic; }
+.studio-masthead .competition-hero-actions { flex-shrink: 1; }
+.studio-masthead .button { white-space: normal; }
+#account-view .studio-masthead .button.secondary { color: var(--masthead-ink); border-color: #ffffff61; }
+
+#why-view .studio-masthead {
+  --masthead-bg: #eeefe7;
+  --masthead-ink: #181a15;
+  --masthead-muted: #45483f;
+  --masthead-accent: #404c08;
+  --masthead-art: linear-gradient(120deg, #eeefe7 37%, #dce3c3ba),
+    repeating-linear-gradient(128deg, transparent 0 69px, #404c0826 70px 71px);
+}
+#why-view .studio-masthead-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  gap: clamp(16px, 4vw, 58px);
+}
+.why-hero-copy h1 em { display: block; }
+.why-hero-copy {
+  --accent: #404c08;
+  --accent-ink: #f4f6e9;
+  --ink: #181a15;
+  --muted: #45483f;
+  --line-strong: #70786a;
+}
+.why-proof {
+  color-scheme: dark;
+  --ink: #f1f2eb;
+  --muted: #c5c8bd;
+  --panel: #242624;
+  --inset: #161816;
+  --line: #ffffff29;
+  --line-strong: #ffffff4d;
+  --accent: #e5fc49;
+  --accent-ink: #17190d;
+  --error: #ff9278;
+  --error-bg: #462820;
+  color: var(--ink);
+}
+.why-proof-actions .button { white-space: normal; }
+.why-table-wrap, .why-more, .why-outro { border-radius: var(--radius); }
+.studio-page :is(.view-actions, #ranked-action-status, #account-status),
+#why-view :is(.why-section-head, .why-sources-note, .why-access) {
+  padding-inline: var(--studio-inset);
+}
+
+.studio-page :is(.studio-grid, .guided-view) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, clamp(220px, 24vw, 424px));
+  gap: var(--studio-gap);
+  margin-top: 0;
+}
+.studio-page :is(.studio-grid, .guided-view, .view-grid, .account-columns) > * { min-width: 0; }
+.studio-page .view-grid { gap: var(--studio-gap); }
+.studio-page .studio-aside { gap: var(--studio-gap); }
+.studio-page :is(.practice-card, .keyboard-card, .side-card, .view-card, .code-controls, .guide-card) {
+  padding: var(--studio-card-padding);
+  border-color: var(--line-strong);
+}
+.studio-page :is(.view-card, .side-card) h2 {
+  font: 800 clamp(1.25rem, 2.4vw, 1.8rem)/1 var(--display);
+  text-transform: uppercase;
+}
+.studio-page .pair-review h2 { color: var(--error); }
+.studio-page .goal-counter { flex-wrap: wrap; }
+.studio-page .practice-heading, .studio-page .section-heading { flex-wrap: wrap; }
+.studio-page .mode-bar { border-color: var(--line-strong); background: var(--inset); }
+.studio-page .mode-bar .text-button[aria-pressed="true"] {
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.studio-page .typing-stage {
+  padding: clamp(12px, 2.4vw, 33px);
+  background: radial-gradient(ellipse at 82% 0%, var(--accent-bg), transparent 72%), var(--inset);
+}
+.studio-page .typing-stage:focus-within { border-left-color: var(--accent); }
+.studio-page #passage .word { max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; }
+.studio-page .keyboard { container-type: inline-size; }
+.studio-page .keyboard-row { gap: clamp(2px, 1cqi, 6px); }
+.studio-page .key { font-size: clamp(.55rem, 2.5cqi, .8rem); }
+.studio-page .key.special {
+  flex: 0 0 auto;
+  min-width: clamp(26px, 11cqi, 67px);
+  font-size: clamp(.49rem, 2.45cqi, .72rem);
+}
+.studio-page select { max-width: 100%; }
+.studio-page :is(.word-chips span, .why-proof, .view-actions, .pair-heading, .competition-panel) { overflow-wrap: anywhere; }
+.studio-page .metric-grid, .studio-page .competition-metrics {
+  gap: 1px;
+  margin: 0 0 var(--studio-gap);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--line-strong);
+}
+.studio-page :is(.metric-grid .metric, .competition-metrics > div) {
+  min-width: 0;
+  padding: clamp(10px, 2vw, 28px);
+  border: 0;
+  background: var(--panel);
+  overflow-wrap: anywhere;
+}
+.metric-grid > :first-child, .competition-metrics > :first-child { border-top-left-radius: var(--radius); border-bottom-left-radius: var(--radius); }
+.metric-grid > :last-child, .competition-metrics > :last-child { border-top-right-radius: var(--radius); border-bottom-right-radius: var(--radius); }
+.studio-page .metric:first-child, .studio-page .competition-metrics > :first-child { background: var(--accent-bg); }
+.studio-page :is(#account-dashboard, #ranked-test, #ranked-action-status) { margin-bottom: var(--studio-gap); }
+.studio-page .competition-table { white-space: normal; }
+.studio-page .competition-table :is(th, td) { padding-inline: clamp(4px, 1.2vw, 16px); }
+.studio-page .competition-table th { letter-spacing: .04em; white-space: nowrap; }
+.studio-page .history-table { white-space: normal; }
+.history-table :is(th, td) { padding-inline: clamp(5px, 1vw, 15px); }
+.history-table td:nth-child(2) { overflow-wrap: anywhere; }
+.history-table .button { margin-top: 0; }
+.history-stat-label { display: none; }
+.focus-mode .studio-page .studio-masthead { display: none; }
+.focus-mode .studio-page .studio-grid {
+  max-width: none;
+  grid-template-columns: minmax(0, 1fr);
+  margin: clamp(12px, 6vh, 65px) auto 0;
+}
+
+:root:has(.studio-page:not([hidden])) .site-footer {
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+}
+:root:has(.studio-page:not([hidden])) .feedback-tab {
+  position: static;
+  justify-self: end;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .studio-masthead::before { animation: studio-art-in 480ms ease-out backwards; }
+  @keyframes studio-art-in {
+    from { opacity: 0; clip-path: inset(0 0 0 26%); }
+    to { opacity: 1; clip-path: inset(0); }
+  }
+}
+
+@media (min-width: 901px) and (max-height: 860px) {
+  .studio-masthead { padding-block: clamp(18px, 3.4vh, 30px); }
+  .studio-masthead h1 { font-size: clamp(3.35rem, 6.4vw, 5.75rem); }
+  #code-view :is(.code-controls, .practice-card, .typing-stage) { padding-block: clamp(12px, 2vh, 18px); }
+  #code-view .prompt-window { margin-top: 12px; }
+  #code-view .live-stats { padding-bottom: 9px; }
+}
+
+@media (max-width: 900px) {
+  .studio-page :is(.studio-grid, .guided-view) { grid-template-columns: minmax(0, 1fr); }
+  .studio-page .studio-aside { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .studio-page #practice-guide { grid-row: span 2; }
+  #why-view .studio-masthead-inner { grid-template-columns: minmax(0, 1fr); }
+  #why-view .why-hero-copy .why-actions { margin-top: 15px; }
+}
+
+@media (max-width: 670px) {
+  .studio-masthead h1 { font-size: clamp(2.35rem, 8.8vw, 4.5rem); }
+  .studio-masthead .code-hero-mark { display: none; }
+  .studio-page :is(.studio-aside, .view-grid) { grid-template-columns: minmax(0, 1fr); }
+  .studio-page #practice-guide { grid-row: auto; }
+  .studio-page .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .studio-page .metric-grid > div { border-radius: 0; }
+  .studio-page .metric-grid > :first-child { border-top-left-radius: var(--radius); }
+  .studio-page .metric-grid > :nth-child(2) { border-top-right-radius: var(--radius); }
+  .studio-page .metric-grid > :nth-child(3) { border-bottom-left-radius: var(--radius); }
+  .studio-page .metric-grid > :last-child { border-bottom-right-radius: var(--radius); }
+  .studio-page .metric small, .studio-page .competition-metrics dt { letter-spacing: .035em; }
+  .history-table, .history-table tbody { display: block; }
+  .history-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .history-table tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    gap: 6px;
+    margin-top: 9px;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--inset);
+  }
+  .history-table td { padding: 0; border: 0; }
+  .history-table td:nth-child(1) { grid-column: 1 / -1; color: var(--muted); font-size: .78rem; }
+  .history-table td:nth-child(2) { grid-column: 1 / -1; font-weight: 650; }
+  .history-table td:last-child { grid-column: 1 / -1; }
+  .history-stat-label { display: block; color: var(--muted); font: .68rem/1.45 var(--mono); }
+  :root:has(.studio-page:not([hidden])) .site-footer { grid-template-columns: minmax(0, 1fr) auto; }
+  :root:has(.studio-page:not([hidden])) .site-footer .storage-caption { grid-row: 2; grid-column: 1; }
+  :root:has(.studio-page:not([hidden])) .feedback-tab { grid-row: 2; grid-column: 2; }
+}
+
+@media (max-width: 360px) {
+  .topbar .brand span { font-size: 1.18rem; }
+  .top-actions .portal-link { min-width: 35px; padding-inline: 6px; }
+  .portal-link [data-icon="account"] { display: inline-flex; }
+  .portal-link .portal-label { display: none; }
+  #leaderboard-view .studio-masthead {
+    --masthead-art: linear-gradient(90deg, #dffc25 30%, #dffc25aa 100%),
+      url("assets/keytrail-chapter-hero.jpg") right 56% / cover;
+  }
+  .studio-page .competition-table th { font-size: .65rem; }
+  .studio-page .error-list li { grid-template-columns: auto minmax(0, 1fr); }
+  .studio-page .error-list .button { grid-column: 2; justify-self: start; }
+  .studio-page .account-history li { gap: 6px; font-size: .72rem; }
+}

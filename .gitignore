@@ -1,0 +1,9 @@
+/var/
+__pycache__/
+*.blend1
+/.venv/
+/.vercel/
+/public/
+.env
+.env.*
+!.env.example

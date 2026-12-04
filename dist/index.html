@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en" data-theme="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practise prose and code, drill your most-missed keys, and check your progress the next day with KeyTrail.">
+  <meta name="theme-color" content="#111113">
+  <title>KeyTrail — Typing Studio</title>
+  <script>
+    if (location.hash === "#account" && location.protocol !== "file:" && typeof AbortSignal.timeout === "function") {
+      window.KeyTrailAccountRequest = fetch("/api/account", { signal: AbortSignal.timeout(12000) }).catch(() => null);
+    }
+  </script>
+  <link rel="icon" href="assets/keytrail.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,900;1,900&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+  <link rel="stylesheet" href="styles.css?v=chapters-1">
+  <link rel="stylesheet" href="competition.css">
+  <link rel="stylesheet" href="why.css">
+  <link rel="stylesheet" href="track.css">
+  <link rel="stylesheet" href="chapters.css">
+  <link rel="stylesheet" href="studio.css?v=full-width-1">
+  <link rel="stylesheet" href="feedback-inbox.css?v=trash-1">
+  <script defer src="engine.js"></script>
+  <script defer src="code-practice.js"></script>
+  <script defer src="guide.js"></script>
+  <script defer src="home-motion.js?v=chapters-1"></script>
+  <script defer src="track-motion.js"></script>
+  <script defer src="chapters.js"></script>
+  <script defer src="why.js"></script>
+  <script defer src="feedback-inbox.js?v=trash-1"></script>
+  <script defer src="competition.js?v=account-load-1"></script>
+  <script defer src="app.js?v=feedback-inbox-1"></script>
+  <script defer src="feedback.js?v=publishing-1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell topbar">
+      <a class="brand" href="#home" data-nav="home" aria-label="KeyTrail home">
+        <img src="assets/keytrail.svg" alt="" width="36" height="36">
+        <span>KeyTrail</span>
+      </a>
+      <nav aria-label="Main navigation" class="site-nav" id="site-navigation">
+        <a href="#practice" data-nav="practice"><span data-icon="keyboard"></span> Practice</a>
+        <a href="#code" data-nav="code" aria-label="Code Practice"><span data-icon="code"></span><span class="nav-code-long">Code Practice</span><span class="nav-code-short" aria-hidden="true">Code</span></a>
+        <a href="#lab" data-nav="lab"><span data-icon="target"></span> Error Lab</a>
+        <a href="#progress" data-nav="progress"><span data-icon="chart"></span> Progress</a>
+        <a href="#leaderboard" data-nav="leaderboard" aria-label="Leaderboard"><span data-icon="trophy"></span><span class="nav-rank-long">Leaderboard</span><span class="nav-rank-short" aria-hidden="true">Ranks</span></a>
+        <a href="/why-keytrail" data-nav="why"><span data-icon="compare"></span> Why KeyTrail</a>
+      </nav>
+      <div class="top-actions">
+        <a class="button portal-link" href="#account" data-nav="account" aria-label="Account"><span data-icon="account" aria-hidden="true"></span><span class="portal-label">Account</span></a>
+        <button class="icon-button commands-button" type="button" data-action="commands" aria-label="Keyboard commands" title="Keyboard commands"><span data-icon="command"></span><span class="shortcut-label">K</span></button>
+        <button class="icon-button" type="button" data-action="settings" aria-label="Settings" title="Settings"><span data-icon="settings"></span></button>
+        <button class="track-menu" type="button" aria-controls="site-navigation" aria-expanded="false" hidden>Menu <span aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </header>
+  <div class="track-transition" aria-hidden="true"></div>
+
+  <main id="main" class="shell">
+
+    <section id="home-view" aria-labelledby="home-title">
+      <nav class="chapter-rail" aria-label="Homepage chapters">
+        <a href="#home-title" data-chapter-link="opening" aria-current="location"><span>Start</span></a>
+        <a href="#home-features-title" data-chapter-link="training"><span>Training</span></a>
+        <a href="#home-key-demo" data-chapter-link="keys"><span>Keystrokes</span></a>
+        <a href="#home-trail-title" data-chapter-link="progress"><span>Progress</span></a>
+        <a href="#home-outro-title" data-chapter-link="ranked"><span>Ranked</span></a>
+      </nav>
+
+      <header class="home-chapter home-hero" data-home-chapter="opening" data-scene="finger">
+        <div class="home-hero-copy">
+          <p class="eyebrow"><span class="hero-rule"></span> KEYTRAIL TYPING STUDIO</p>
+          <h1 id="home-title" tabindex="-1"><span>Train your</span> <em>typing.</em></h1>
+        </div>
+        <div class="home-stage" aria-hidden="true">
+          <div class="track-stage-media">
+            <img id="track-keyboard" src="assets/keytrail-chapter-hero.jpg" alt="" width="1672" height="941" fetchpriority="high" decoding="async">
+            <canvas id="track-canvas" hidden></canvas>
+          </div>
+        </div>
+        <div class="home-hero-foot">
+          <p class="home-description">Practise prose or code. Find the keys you miss and turn them into your next drill.</p>
+          <div class="home-actions">
+            <a class="button primary" href="#practice" data-nav="practice" data-focus-typing>Start typing <span aria-hidden="true">↗</span></a>
+            <a class="button home-hero-secondary" href="#code" data-nav="code">Practice code <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <a class="chapter-next" href="#home-features-title"><span>Scroll to training</span><span aria-hidden="true">↓</span></a>
+      </header>
+
+      <section class="home-chapter training-chapter" aria-labelledby="home-features-title" data-home-chapter="training">
+        <div class="chapter-backdrop" aria-hidden="true"><img src="assets/keytrail-chapter-training.jpg" alt="" width="1672" height="941" loading="lazy" decoding="async"></div>
+        <div class="chapter-body training-body">
+          <div class="chapter-lead">
+            <h2 class="chapter-display" id="home-features-title" tabindex="-1">Training <em>tools.</em></h2>
+            <p>Take a test, practise the symbols you use, or work on a specific mistake.</p>
+          </div>
+          <div class="home-feature-grid chapter-training-grid">
+            <article class="home-feature">
+              <div class="chapter-card-top"><span class="tile" data-icon="keyboard"></span><span>01</span></div>
+              <h3>Typing Practice</h3>
+              <p>Take a timed test, type a quote, or use your own passage.</p>
+              <a class="home-feature-link" href="#practice" data-nav="practice">Open Typing Practice</a>
+            </article>
+            <article class="home-feature">
+              <div class="chapter-card-top"><span class="tile" data-icon="code"></span><span>02</span></div>
+              <h3>Code Practice</h3>
+              <p>Practise functions and symbol pairs in ten languages, with four-space Tab indentation.</p>
+              <a class="home-feature-link" href="#code" data-nav="code">Open Code Practice</a>
+            </article>
+            <article class="home-feature home-feature-hot">
+              <div class="chapter-card-top"><span class="tile" data-icon="target"></span><span>03</span></div>
+              <h3>Error Lab and drills</h3>
+              <p>See your first-try misses and drill weak letters, words, and code symbol pairs.</p>
+              <a class="home-feature-link" href="#lab" data-nav="lab">Explore the Error Lab</a>
+            </article>
+          </div>
+        </div>
+        <a class="chapter-next" href="#home-key-demo"><span>Try a keystroke</span><span aria-hidden="true">↓</span></a>
+      </section>
+
+      <section class="home-chapter key-chapter home-key-demo" id="home-key-demo" aria-labelledby="home-demo-title" tabindex="-1" data-home-chapter="keys" hidden>
+        <div class="chapter-body key-chapter-body">
+          <div class="home-demo-intro chapter-lead">
+            <h2 class="chapter-display" id="home-demo-title">Try a <em>keystroke.</em></h2>
+            <p>Pick a key or symbol pair. The demo shows which finger to use for F and guides you through the pairs.</p>
+            <div class="home-demo-controls">
+              <div class="home-key-options" role="group" aria-label="Choose what to type">
+                <button type="button" data-scene="finger" aria-pressed="true" aria-label="Letter F">F</button>
+                <button type="button" data-scene="arrow" aria-pressed="false" aria-label="Arrow symbol pair">=&gt;</button>
+                <button type="button" data-scene="braces" aria-pressed="false" aria-label="Brace symbol pair">{}</button>
+              </div>
+              <button class="home-sound" type="button" aria-label="Demo sound" aria-pressed="false" hidden>Sound <span aria-hidden="true">off</span></button>
+            </div>
+          </div>
+          <div class="home-demo-stage">
+            <div class="home-demo-caps" aria-hidden="true">
+              <span class="demo-cap" data-for="finger">F</span>
+              <span class="demo-cap" data-for="arrow">=</span><span class="demo-cap" data-for="arrow">&gt;</span>
+              <span class="demo-cap" data-for="braces">{</span><span class="demo-cap" data-for="braces">}</span>
+            </div>
+            <label class="home-demo-label" for="home-demo-input">Type the selected key or symbol pair</label>
+            <input type="text" id="home-demo-input" maxlength="2" placeholder="Type f" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="home-demo-hint">
+            <p class="home-demo-hint" id="home-demo-hint" aria-live="polite">Use your left index finger.</p>
+          </div>
+        </div>
+        <a class="chapter-next" href="#home-trail-title"><span>How progress works</span><span aria-hidden="true">↓</span></a>
+      </section>
+
+      <section class="home-chapter progress-chapter" aria-labelledby="home-trail-title" data-home-chapter="progress">
+        <div class="chapter-body progress-chapter-body">
+          <div class="chapter-lead">
+            <h2 class="chapter-display" id="home-trail-title" tabindex="-1">See what <em>stuck.</em></h2>
+            <p>Check which mistakes keep coming back, focus a drill on one target, and retest it tomorrow.</p>
+          </div>
+          <ol class="home-trail-steps chapter-steps">
+            <li><span class="home-mile">01</span><h3>Test</h3><p>Type a passage or a code snippet.</p></li>
+            <li class="home-mile-find"><span class="home-mile">02</span><h3>Find</h3><p>Review your first-try misses.</p></li>
+            <li><span class="home-mile">03</span><h3>Drill</h3><p>Practise one recurring mistake.</p></li>
+            <li><span class="home-mile">04</span><h3>Check tomorrow</h3><p>Retest the target on fresh material.</p></li>
+          </ol>
+          <div class="home-feature-grid chapter-extra-grid">
+            <article class="home-feature"><h3>Next-day checks</h3><p>Compare first-try misses across matched prompts.</p><a class="home-feature-link" href="#progress" data-nav="progress">Open checks</a></article>
+            <article class="home-feature"><h3>Progress and goals</h3><p>Review your history, daily goals, and streaks.</p><a class="home-feature-link" href="#progress" data-nav="progress">View progress</a></article>
+            <article class="home-feature"><h3>Finger guide</h3><p>See the next key, finger, and Shift hand.</p><a class="home-feature-link" href="#practice" data-nav="practice">See the guide</a></article>
+            <article class="home-feature"><h3>Project packs</h3><p>Type real JavaScript and Python excerpts.</p><a class="home-feature-link" href="#code" data-nav="code" data-open-packs>Browse packs</a></article>
+            <article class="home-feature"><h3>Practice settings</h3><p>Adjust sound, theme, correction, and live stats.</p><button class="home-feature-link" type="button" data-action="settings">Open settings</button></article>
+          </div>
+        </div>
+        <a class="chapter-next" href="#home-outro-title"><span>Ranked typing</span><span aria-hidden="true">↓</span></a>
+      </section>
+
+      <section class="home-chapter final-chapter" aria-labelledby="home-outro-title" data-home-chapter="ranked">
+        <div class="chapter-body final-chapter-body">
+          <div class="chapter-lead">
+            <p class="eyebrow"><span class="hero-rule"></span> RANKED TYPING</p>
+            <h2 class="chapter-display" id="home-outro-title" tabindex="-1">Compare <em>your pace.</em></h2>
+            <p>See the standings for 30-second English tests, or find the right practice tools for your goals.</p>
+            <div class="home-actions">
+              <a class="button primary" href="#leaderboard" data-nav="leaderboard">View leaderboard <span aria-hidden="true">↗</span></a>
+              <a class="button secondary" href="/why-keytrail" data-nav="why">Why KeyTrail <span aria-hidden="true">↗</span></a>
+              <button class="button secondary" type="button" data-feedback-open>Give feedback</button>
+            </div>
+          </div>
+          <div class="chapter-clock" aria-hidden="true"><span>30</span><small>SECONDS</small></div>
+        </div>
+        <a class="chapter-next chapter-back" href="#home-title"><span>Back to start</span><span aria-hidden="true">↑</span></a>
+      </section>
+    </section>
+
+    <section id="practice-view" class="studio-page" aria-label="Practice" hidden>
+      <header class="studio-masthead">
+        <div class="studio-masthead-inner">
+          <div>
+            <h1>Typing <em>practice</em></h1>
+            <p class="studio-intro">Take a timed test, type a quote, or practise with your own passage.</p>
+          </div>
+        </div>
+      </header>
+
+      <div id="check-banner" hidden></div>
+
+      <div class="studio-grid">
+        <div id="practice-workspace"><div class="practice-column" id="typing-workspace">
+          <section class="card practice-card" aria-labelledby="practice-title">
+            <div class="practice-heading">
+              <h2 id="practice-title" tabindex="-1">Practice session</h2>
+              <button class="text-button" id="focus-toggle" type="button" data-action="focus" aria-pressed="false"><span data-icon="focus"></span><span>Focus mode</span></button>
+            </div>
+            <div class="mode-bar" id="modes" role="group" aria-label="Practice mode"></div>
+            <div class="option-bar" id="practice-options">
+              <div class="preset-bar" id="presets" role="group" aria-label="Session options"></div>
+              <div class="modifiers" id="modifiers" role="group" aria-label="Prompt modifiers">
+                <button type="button" class="text-button" data-action="punctuation" aria-pressed="false"><span class="modifier-symbol" aria-hidden="true">@</span> Punctuation</button>
+                <button type="button" class="text-button" data-action="numbers" aria-pressed="false"><span class="modifier-symbol" aria-hidden="true">#</span> Numbers</button>
+              </div>
+            </div>
+            <div class="run-meter" aria-hidden="true"><div id="run-fill"></div></div>
+            <div class="typing-stage" id="typing-stage">
+              <div class="live-stats" id="live-stats">
+                <span class="timer"><span data-icon="clock"></span><strong id="timer">00:30</strong></span>
+                <div class="rates">
+                  <span><strong id="live-wpm">—</strong> WPM</span>
+                  <span><strong id="live-accuracy">—</strong> ACC</span>
+                </div>
+              </div>
+              <div class="prompt-window" id="prompt-window">
+                <div id="passage" aria-hidden="true"></div>
+                <textarea id="capture" rows="2" aria-label="Typing input" aria-describedby="type-hint accessible-prompt" autocomplete="off" autocapitalize="off" spellcheck="false" data-gramm="false"></textarea>
+              </div>
+              <p class="sr-only" id="accessible-prompt"></p>
+              <p class="type-hint" id="type-hint"><span data-icon="keyboard"></span> Click the passage or start typing.</p>
+              <p id="typing-status" class="sr-only" role="status"></p>
+            </div>
+            <div class="practice-footer">
+              <div class="run-actions">
+                <button class="button" type="button" data-action="restart"><span data-icon="restart"></span> Restart</button>
+                <button class="button secondary" type="button" data-action="next-text"><span data-icon="shuffle"></span><span id="new-text-label">New text</span></button>
+                <button class="button secondary" type="button" data-action="new-practice" id="leave-guided" hidden>Leave guided session</button>
+                <button class="button primary" id="finish-zen" type="button" data-action="finish-zen" hidden>Finish session</button>
+              </div>
+              <div class="shortcut-hint"><kbd>esc</kbd><span>restart</span></div>
+            </div>
+          </section>
+          <section class="card keyboard-card" id="keyboard-card" aria-labelledby="keyboard-title">
+            <div class="section-heading">
+              <h2 id="keyboard-title"><span data-icon="keyboard"></span><span id="keyboard-title-label">Keyboard guide</span></h2>
+              <button class="text-button" id="keyboard-toggle" type="button" data-action="keyboard" aria-expanded="true" aria-controls="keyboard-panel">Hide keyboard</button>
+            </div>
+            <div id="keyboard-panel">
+              <div class="keyboard-instruction" aria-label="Next keystroke">
+                <span class="muted">Next key</span>
+                <kbd id="next-key-preview">—</kbd>
+                <strong id="next-finger"></strong>
+                <span id="next-key-modifier" class="muted"></span>
+              </div>
+              <div class="keyboard" id="keyboard" aria-hidden="true"></div>
+            </div>
+          </section>
+        </div></div>
+
+        <aside class="studio-aside" aria-label="Practice insights">
+          <div id="practice-guide"></div>
+          <section class="card side-card goal-card">
+            <div class="side-heading"><span class="tile" data-icon="goal"></span><h2>Daily goal</h2><button class="icon-button quiet" type="button" data-action="settings" aria-label="Edit daily goal" title="Edit daily goal"><span data-icon="settings"></span></button></div>
+            <div id="goal-content"></div>
+          </section>
+          <section class="card side-card insights-card">
+            <div class="side-heading"><span class="tile coral" data-icon="target"></span><h2>Key insights</h2></div>
+            <div id="insights"></div>
+            <a class="side-link" href="#lab">Open Error Lab <span data-icon="chevron"></span></a>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <section id="code-view" class="view code-view studio-page" aria-labelledby="code-title" hidden>
+      <header class="studio-masthead">
+        <div class="studio-masthead-inner">
+          <div>
+            <h1 id="code-title" tabindex="-1">Code <em>practice</em></h1>
+            <p class="studio-intro">Build muscle memory for functions, punctuation, and indentation in the languages you use.</p>
+          </div>
+          <div class="code-hero-mark" data-icon="code" aria-hidden="true"></div>
+        </div>
+      </header>
+      <div class="studio-grid code-grid">
+        <div class="code-editor-column">
+          <section class="card code-controls" aria-label="Code exercise settings">
+            <div class="code-language-row">
+              <div class="code-language-select"><label for="code-language">Language</label><select id="code-language"></select></div>
+              <button class="button secondary" type="button" data-action="custom-code"><span data-icon="edit"></span> Use your own code</button>
+            </div>
+            <div class="code-lessons" id="code-lessons" role="group" aria-label="Exercise type"></div>
+            <div class="code-pace"><button class="text-button" type="button" data-action="pace-caret" id="pace-caret-toggle" aria-pressed="false" aria-describedby="pace-caret-note">Pace caret</button><span id="pace-caret-note" class="small muted"></span></div>
+            <div id="project-packs" hidden></div>
+          </section>
+          <div id="code-check-banner" hidden></div>
+          <div id="code-workspace"></div>
+        </div>
+        <aside class="studio-aside" aria-label="Coding practice insights">
+          <section class="card side-card code-symbol-card" aria-labelledby="code-symbol-title">
+            <div class="side-heading"><span class="tile" data-icon="target"></span><h2 id="code-symbol-title">Symbol practice</h2></div>
+            <p class="small muted" id="code-symbol-hint"></p>
+            <div id="code-symbols" class="symbol-list" aria-label="Symbols and operators to drill"></div>
+            <p class="small muted symbol-help">Choose a symbol to drill it. Tab adds four spaces, and Enter starts a new line.</p>
+          </section>
+          <div id="code-guide"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="results-view" class="view studio-page" aria-labelledby="results-title" hidden></section>
+    <section id="lab-view" class="view studio-page" aria-labelledby="lab-title" hidden></section>
+    <section id="progress-view" class="view studio-page" aria-labelledby="progress-title" hidden></section>
+    <section id="leaderboard-view" class="view competition-view studio-page" aria-labelledby="leaderboard-title" hidden>
+      <header class="studio-masthead">
+        <div class="studio-masthead-inner">
+          <div>
+            <p class="eyebrow"><span class="hero-rule"></span> RANKED TYPING</p>
+            <h1 id="leaderboard-title" tabindex="-1">Leaderboard</h1>
+            <p class="studio-intro">See who types fastest in 30-second English tests. Your best score earns your place.</p>
+          </div>
+          <div class="competition-hero-actions">
+            <button class="button primary" id="ranked-start" type="button" hidden>Start ranked test <span aria-hidden="true">↗</span></button>
+            <a class="button primary" id="ranked-account-link" href="#account" data-nav="account">Sign in to compete <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </header>
+      <p id="ranked-action-status" class="competition-notice" role="status" hidden></p>
+      <section class="ranked-test" id="ranked-test" aria-labelledby="ranked-test-title" hidden>
+        <div class="competition-panel-head">
+          <h2 id="ranked-test-title">Ranked test</h2>
+          <div class="ranked-live"><span><strong id="ranked-speed">0</strong> WPM</span><span><strong id="ranked-time">30</strong> SEC</span></div>
+        </div>
+        <p class="small muted" id="ranked-help">Type the words in order. The timer starts when the prompt appears.</p>
+        <div id="ranked-prompt" class="ranked-prompt"></div>
+        <label class="sr-only" for="ranked-input">Type the ranked passage</label>
+        <textarea id="ranked-input" rows="2" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off" aria-describedby="ranked-help ranked-prompt" placeholder="Type here…" disabled></textarea>
+        <button type="button" class="button secondary" id="ranked-retry" hidden>Retry saving score</button>
+        <p id="ranked-test-status" class="competition-notice" role="status" hidden></p>
+      </section>
+      <dl class="competition-metrics" aria-label="Leaderboard summary">
+        <div><dt>Fastest score</dt><dd id="ranked-fastest">—</dd></div>
+        <div><dt>Ranked typists</dt><dd id="ranked-total">—</dd></div>
+        <div><dt>Your rank</dt><dd id="ranked-position">—</dd></div>
+      </dl>
+      <section class="competition-panel" aria-labelledby="standings-title">
+        <div class="competition-panel-head"><h2 id="standings-title">Standings</h2><span class="competition-meta">All time · Top 50</span></div>
+        <p id="standings-status" class="competition-empty" role="status">Loading standings…</p>
+        <div class="competition-table-wrap" id="standings-data" hidden>
+          <table class="competition-table" aria-labelledby="standings-title">
+            <thead><tr><th scope="col">Rank</th><th scope="col">Typist</th><th scope="col">WPM</th><th scope="col">Accuracy</th></tr></thead>
+            <tbody id="standings-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+    <section id="account-view" class="view competition-view studio-page" aria-labelledby="account-title" hidden>
+      <header class="studio-masthead">
+        <div class="studio-masthead-inner">
+          <div>
+            <p class="eyebrow"><span class="hero-rule"></span> KEYTRAIL ACCOUNT</p>
+            <h1 id="account-title" tabindex="-1">Your portal</h1>
+            <p class="studio-intro">Manage your public handle, track ranked results, and find your place on the leaderboard.</p>
+          </div>
+          <div class="competition-hero-actions">
+            <a class="button secondary" href="#leaderboard" data-nav="leaderboard">Leaderboard <span aria-hidden="true">↗</span></a>
+            <button class="button secondary" id="account-sign-out" type="button" hidden>Sign out</button>
+          </div>
+        </div>
+      </header>
+      <p id="account-status" class="competition-notice" role="status">Loading your account…</p>
+      <section class="competition-panel account-guest" id="account-guest" aria-labelledby="account-sign-in-title" hidden>
+        <div><h2 id="account-sign-in-title">Join the leaderboard</h2><p>Sign in with Google to get a public handle and start your first ranked test.</p></div>
+        <a class="button primary" href="/api/auth/google" id="account-sign-in" hidden>Continue with Google <span aria-hidden="true">↗</span></a>
+        <span class="competition-meta" id="account-setup" hidden>Google sign-in setup is pending</span>
+      </section>
+      <div id="account-dashboard" hidden>
+        <dl class="competition-metrics" aria-label="Your ranked scores">
+          <div><dt>Personal best</dt><dd id="account-best">—</dd></div>
+          <div><dt>Leaderboard rank</dt><dd id="account-rank">—</dd></div>
+          <div><dt>Ranked tests</dt><dd id="account-rounds">0</dd></div>
+        </dl>
+        <div class="account-columns">
+          <section class="competition-panel" aria-labelledby="account-profile-title">
+            <h2 id="account-profile-title">Public profile</h2>
+            <form id="account-profile">
+              <label for="account-handle">Leaderboard handle</label>
+              <p class="small muted" id="account-handle-help">This name appears with your ranked score. You can change it anytime using 3–20 letters, numbers, underscores or hyphens.</p>
+              <input id="account-handle" name="handle" type="text" maxlength="20" minlength="3" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{2,19}" autocapitalize="off" autocomplete="off" spellcheck="false" aria-describedby="account-handle-help" required>
+              <button class="button primary" type="submit">Save handle</button>
+              <p id="account-profile-status" class="competition-notice" role="status" hidden></p>
+            </form>
+          </section>
+          <section class="competition-panel" aria-labelledby="account-recent-title">
+            <h2 id="account-recent-title">Recent ranked tests</h2>
+            <p id="account-recent-empty" class="muted">Your completed ranked tests will appear here.</p>
+            <ul id="account-recent" class="account-history"></ul>
+          </section>
+        </div>
+        <section class="competition-panel feedback-inbox" id="feedback-inbox" aria-labelledby="feedback-inbox-title" hidden>
+          <header class="competition-panel-head">
+            <div><h2 id="feedback-inbox-title">Feedback inbox</h2><p>Read every response. Publish selected responses with permission on Why KeyTrail.</p></div>
+            <a class="button secondary" id="feedback-inbox-export" href="/api/feedback/inbox.csv">Download CSV</a>
+          </header>
+          <div class="feedback-inbox-folders" role="group" aria-label="Feedback folders">
+            <button class="button secondary" type="button" data-feedback-folder="inbox" aria-pressed="true">Inbox</button>
+            <button class="button secondary" type="button" data-feedback-folder="trash" aria-pressed="false">Trash</button>
+          </div>
+          <form id="feedback-inbox-filters" class="feedback-inbox-filters">
+            <label id="feedback-inbox-status-filter">Status<select name="status"><option value="">All statuses</option><option value="new">Needs review</option><option value="reviewed">Reviewed</option><option value="eligible">Ready to publish</option><option value="published">Published</option><option value="private">Private feedback</option></select></label>
+            <label>Topic<select name="topic"><option value="">All topics</option><option value="worked">What worked well</option><option value="different">What felt different</option><option value="improve">What to improve</option><option value="other">Something else</option></select></label>
+            <label>Rating<select name="rating"><option value="">All ratings</option><option value="5">5 of 5</option><option value="4">4 of 5</option><option value="3">3 of 5</option><option value="2">2 of 5</option><option value="1">1 of 5</option></select></label>
+          </form>
+          <div class="feedback-inbox-controls">
+            <label class="feedback-check"><input type="checkbox" id="feedback-inbox-all"> Select this page</label>
+            <div class="feedback-inbox-actions">
+              <button class="button secondary" data-moderate-feedback="review" type="button" disabled>Mark reviewed</button>
+              <button class="button primary" data-moderate-feedback="publish" type="button" disabled>Approve and publish</button>
+              <button class="button secondary" data-moderate-feedback="unpublish" type="button" disabled>Unpublish</button>
+              <button class="button secondary feedback-delete" data-moderate-feedback="delete" type="button" disabled>Delete selected</button>
+              <button class="button secondary" data-moderate-feedback="restore" type="button" disabled hidden>Restore selected</button>
+            </div>
+          </div>
+          <p class="competition-notice" id="feedback-inbox-status" role="status"></p>
+          <ul class="feedback-inbox-list" id="feedback-inbox-list" aria-label="Feedback responses"></ul>
+          <nav class="feedback-inbox-pages" aria-label="Feedback pages">
+            <button class="button secondary" id="feedback-inbox-prev" type="button" hidden>Previous</button>
+            <button class="button secondary" id="feedback-inbox-next" type="button" hidden>Next</button>
+          </nav>
+        </section>
+      </div>
+      <section class="competition-panel account-device" aria-labelledby="account-local-title">
+        <div><h2 id="account-local-title">Practice progress</h2><p>Your unranked practice history, goals, and drills are saved in this browser.</p></div>
+        <a class="button secondary" href="#progress" data-nav="progress">Open progress</a>
+      </section>
+    </section>
+    <section id="why-view" class="view why-view studio-page" aria-labelledby="why-title" hidden>
+      <header class="studio-masthead">
+        <div class="studio-masthead-inner">
+        <div class="why-hero-copy">
+          <p class="eyebrow"><span class="hero-rule"></span> WHY KEYTRAIL</p>
+          <h1 id="why-title" tabindex="-1">From typo <em>to targeted drill.</em></h1>
+          <p class="studio-intro why-intro">Find the letter or code symbol pair you keep missing. Practise it straight from your results, then come back tomorrow to see what stuck.</p>
+          <div class="why-actions">
+            <a class="button primary" href="/#practice" data-nav="practice" data-focus-typing>Start a typing test <span aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="#why-compare">Compare studios <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <section class="why-proof" aria-labelledby="why-proof-title" id="why-example" data-sample="miss">
+          <div class="why-proof-head">
+            <h2 id="why-proof-title">See a JavaScript result</h2>
+            <span>Worked example</span>
+          </div>
+          <div class="why-proof-code">
+            <pre aria-label="Example JavaScript with three arrow pairs"><code id="why-sample-code"><span class="why-keyword">const</span> double = n <mark>=&gt;</mark> n * 2;
+<span class="why-keyword">const</span> keep = n <em>=&gt;</em> n &gt; 0;
+<span class="why-keyword">const</span> add = (a, b) <em>=&gt;</em> a + b;</code></pre>
+          </div>
+          <div class="why-proof-result" role="status">
+            <code class="why-result-symbol" aria-label="Arrow symbol pair">=&gt;</code>
+            <div><strong id="why-sample-heading">Most-missed symbol pair</strong><p id="why-sample-count">1 of 3 first tries missed</p></div>
+          </div>
+          <p class="why-proof-detail" id="why-sample-detail">The first arrow was entered as <code>=&lt;</code> and corrected. The miss still counts.</p>
+          <div class="why-proof-actions">
+            <button type="button" class="button primary" data-action="code-symbol" data-language="javascript" data-value="=&gt;">Drill <code>=&gt;</code> in JavaScript</button>
+            <button type="button" id="why-preview-toggle" class="button secondary" aria-pressed="false" hidden>Show a clean run</button>
+          </div>
+        </section>
+        </div>
+      </header>
+
+      <dl class="why-evidence" aria-label="KeyTrail practice facts">
+        <div><dt>Built-in code languages</dt><dd><strong>10</strong><p>Practise functions and symbols in Python, JavaScript, Rust, and more.</p></dd></div>
+        <div><dt>Chances per code check</dt><dd><strong>8</strong><p>Each scored assessment gives you the same number of chances to type the target pair.</p></dd></div>
+        <div><dt>Spaces per Tab in code</dt><dd><strong>4</strong><p>Press Tab for four-space indentation while the code typing field is focused.</p></dd></div>
+      </dl>
+
+      <section class="why-section" aria-labelledby="why-process-title">
+        <div class="why-section-head">
+          <div><h2 id="why-process-title">See if the drill worked.</h2><p>KeyTrail was built for the moment after a test, when you need to decide what to practise next.</p></div>
+          <a class="button secondary" href="/#progress" data-nav="progress">Open Progress <span aria-hidden="true">↗</span></a>
+        </div>
+        <ol class="why-track">
+          <li><span class="tile" data-icon="target"></span><h3>Find the pattern</h3><p>First-try misses reveal the key or symbol pair that keeps tripping you up, even when you correct it.</p></li>
+          <li><span class="tile" data-icon="keyboard"></span><h3>Drill the target</h3><p>Take a baseline, repeat the target in focused practice, then retest on a fresh prompt.</p></li>
+          <li><span class="tile" data-icon="clock"></span><h3>Check tomorrow</h3><p>Return the next day and compare first-try misses across prompts with the same number of chances.</p></li>
+        </ol>
+        <p class="why-sources-note">Prefer real code? The project packs include attributed excerpts from <a href="https://github.com/sindresorhus/is-plain-obj/blob/v4.1.0/index.js">is-plain-obj</a> and <a href="https://github.com/pallets/itsdangerous/blob/2.2.0/src/itsdangerous/encoding.py">ItsDangerous</a>. <a href="/#code" data-nav="code" data-open-packs>Browse project packs ↗</a></p>
+      </section>
+
+      <section class="why-section why-compare" aria-labelledby="why-compare">
+        <div class="why-section-head"><div><h2 id="why-compare" tabindex="-1">How the studios compare</h2><p>Choose based on what you want to practise today. The studio links go to their feature pages.</p></div></div>
+        <div class="why-table-wrap">
+          <table class="why-table" role="table" aria-labelledby="why-compare">
+            <thead role="rowgroup"><tr role="row"><th scope="col">Your goal</th><th scope="col">Another studio</th><th scope="col">KeyTrail’s approach</th></tr></thead>
+            <tbody role="rowgroup">
+              <tr><th scope="row">Measure your speed</th><td><a href="https://dev.monkeytype.com/">Monkeytype</a><span>Customisable tests with several modes and extensive settings.</span></td><td>Take a timed test and turn missed or slow words from that run into a drill.</td></tr>
+              <tr><th scope="row">Practise typing code</th><td><a href="https://typing.io/pricing">typing.io</a><span>Open-source lessons and typo-cost analysis.</span></td><td>Open a drill for your most-missed symbol pair from Results, then set up a next-day check.</td></tr>
+              <tr><th scope="row">Train weak letters</th><td><a href="https://github.com/aradzie/keybr.com">Keybr</a><span>Adaptive touch-typing lessons that focus on weaker keys.</span></td><td>See first-try misses by letter and compare the same target across three fresh passages.</td></tr>
+              <tr><th scope="row">Type longer passages</th><td><a href="https://www.typelit.io/">TypeLit.io</a><span>Practise by retyping books.</span></td><td>Use a quote or paste your own text for a focused typing session.</td></tr>
+              <tr><th scope="row">Compete on speed</th><td><a href="https://10fastfingers.com/competitions">10FastFingers</a><span>Timed competitions ranked by typing speed.</span></td><td>Post your best 30-second English test using a public handle. <a href="/#leaderboard" data-nav="leaderboard">View standings ↗</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="why-more">
+          <summary>Five more studios to compare</summary>
+          <ul>
+            <li><a href="https://www.speedcoder.net/">SpeedCoder</a> — coding snippets across languages.</li>
+            <li><a href="https://support.typing.com/en/articles/13785089">Typing.com</a> — structured lessons and problem-key practice.</li>
+            <li><a href="https://keytaptest.com/blog/typing-practice-guide/">KeyTapTest</a> — weak-character practice and fresh-text comparisons.</li>
+            <li><a href="https://presspace.org/typing-practice/">Presspace</a> — guided typing workouts.</li>
+            <li><a href="https://keytopia.app/adaptive-practice">KeyTopia</a> — adaptive lessons built from weak keys.</li>
+          </ul>
+        </details>
+      </section>
+
+      <section class="why-section why-access" aria-labelledby="why-access-title">
+        <h2 id="why-access-title">Before you start</h2>
+        <dl>
+          <div><dt>Can I practise as a guest?</dt><dd>Yes. Prose, code, and targeted drills are available without signing in.</dd></div>
+          <div><dt>Where are my scores saved?</dt><dd>Practice history stays in this browser. Ranked scores are stored by the server and appear under your chosen handle.</dd></div>
+        </dl>
+      </section>
+      <section class="why-section" id="why-feedback" aria-labelledby="why-feedback-title" hidden>
+        <div class="why-section-head"><h2 id="why-feedback-title">What typists say</h2></div>
+        <ul class="why-feedback-list" id="why-feedback-list"></ul>
+        <button type="button" class="button secondary" id="why-feedback-more" hidden>Show more feedback</button>
+        <p class="competition-notice" id="why-feedback-status" role="status"></p>
+      </section>
+      <section class="why-outro" aria-labelledby="why-outro-title">
+        <div><h2 id="why-outro-title">Try it on your own typing.</h2><p>Finish a test and see what KeyTrail recommends for your next drill.</p></div>
+        <div class="why-actions"><a class="button primary" href="/#practice" data-nav="practice" data-focus-typing>Start a typing test <span aria-hidden="true">↗</span></a><button type="button" class="button secondary" data-feedback-open>Give feedback</button></div>
+      </section>
+    </section>
+    <p id="storage-note" class="storage-note" role="status" hidden>Browser storage is unavailable. Your work can be used in this tab until you close or reload it.</p>
+  </main>
+
+  <footer class="site-footer shell">
+    <span class="footer-brand">KeyTrail</span>
+    <span class="storage-caption"><span data-icon="lock"></span> Practice progress stays on this device</span>
+    <button class="text-button" type="button" data-action="commands">Shortcuts</button>
+    <button class="feedback-tab" type="button" data-feedback-open><span data-icon="message"></span> Feedback</button>
+  </footer>
+
+  <template id="guide-template">
+    <aside class="card guide-card" aria-label="Progress guide">
+      <div class="guide-head"><h2>Progress guide</h2></div>
+      <div class="guide-visual"><img src="assets/progress-bot.png" width="640" height="640" alt="An illustrated lime-and-cream robot waving"></div>
+      <div class="guide-update" role="status"></div>
+      <dl class="guide-metrics"></dl>
+      <div class="guide-link"></div>
+      <p class="guide-count"></p>
+    </aside>
+  </template>
+
+  <dialog id="feedback-dialog" aria-labelledby="feedback-title">
+    <div class="dialog-heading"><h2 id="feedback-title">Tell us what stood out</h2><button type="button" class="icon-button" data-action="close-dialog" aria-label="Close feedback">×</button></div>
+    <form id="feedback-form">
+      <p class="small muted">Share what worked, what felt different, or what you’d change. You can mention another typing studio.</p>
+      <fieldset class="feedback-rating">
+        <legend>How was your experience?</legend>
+        <div>
+          <label><input type="radio" name="rating" value="1" required><span>1</span><span class="sr-only"> — Poor</span></label>
+          <label><input type="radio" name="rating" value="2"><span>2</span></label>
+          <label><input type="radio" name="rating" value="3"><span>3</span></label>
+          <label><input type="radio" name="rating" value="4"><span>4</span></label>
+          <label><input type="radio" name="rating" value="5"><span>5</span><span class="sr-only"> — Excellent</span></label>
+        </div>
+        <p class="small muted"><span>Poor</span><span>Excellent</span></p>
+      </fieldset>
+      <label for="feedback-topic">What are you commenting on?</label>
+      <select id="feedback-topic" name="topic" required>
+        <option value="">Choose a topic</option>
+        <option value="worked">What worked well</option>
+        <option value="different">What felt different</option>
+        <option value="improve">What to improve</option>
+        <option value="other">Something else</option>
+      </select>
+      <label for="feedback-comparison">Other typing studio <span class="muted">(optional)</span></label>
+      <input id="feedback-comparison" name="comparison" maxlength="80" placeholder="e.g. Monkeytype" autocomplete="off">
+      <label for="feedback-message">Your feedback</label>
+      <textarea id="feedback-message" name="message" rows="4" minlength="3" maxlength="1200" required></textarea>
+      <p class="small muted">The KeyTrail owner can read your response. Leave out personal details.</p>
+      <label class="feedback-check"><input type="checkbox" name="publishConsent"> Allow my rating and comment to appear on Why KeyTrail if approved.</label>
+      <p class="feedback-status small" id="feedback-status" role="status" hidden></p>
+      <div class="dialog-actions"><button class="button primary" type="submit">Send feedback</button></div>
+    </form>
+    <div id="feedback-success" hidden>
+      <p role="status">Thanks. Your feedback was received.</p>
+      <div class="dialog-actions"><button type="button" class="button primary" data-action="close-dialog">Done</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-heading"><h2 id="settings-title">Settings</h2><button type="button" class="icon-button" data-action="close-dialog" aria-label="Close settings">×</button></div>
+    <label class="field-row"><span>Appearance</span><select data-setting="theme"><option value="studio">Studio dark</option><option value="paper">Warm paper</option></select></label>
+    <label class="field-row"><span>Daily goal</span><select data-setting="goal"><option value="2">2 minutes</option><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option></select></label>
+    <label class="field-row"><span>Passage text size</span><select data-setting="size"><option value="normal">Standard</option><option value="large">Large</option></select></label>
+    <label class="field-row"><span>Keyboard guide</span><input type="checkbox" data-setting="keyboard"></label>
+    <label class="field-row"><span>Key sounds</span><input type="checkbox" data-setting="sound"></label>
+    <label class="field-row"><span>Live speed and accuracy</span><input type="checkbox" data-setting="stats"></label>
+    <label class="field-row"><span>Require correct letters</span><input type="checkbox" data-setting="strict"></label>
+  </dialog>
+
+  <dialog id="custom-dialog" aria-labelledby="custom-title">
+    <form id="custom-form">
+      <div class="dialog-heading"><h2 id="custom-title">Your own passage</h2><button type="button" class="icon-button" data-action="close-dialog" aria-label="Close custom passage">×</button></div>
+      <label for="custom-text">Text to practice</label>
+      <textarea id="custom-text" rows="6" maxlength="2000" required placeholder="Paste or type a passage here."></textarea>
+      <p class="muted" id="custom-note">Use up to 2,000 characters. Only summary scores are saved for custom sessions.</p>
+      <div class="dialog-actions"><button type="button" class="button" data-action="close-dialog">Cancel</button><button class="button primary" type="submit">Use passage</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="custom-code-dialog" aria-labelledby="custom-code-title">
+    <form id="custom-code-form">
+      <div class="dialog-heading"><h2 id="custom-code-title">Use your own code</h2><button type="button" class="icon-button" data-action="close-dialog" aria-label="Close custom code">×</button></div>
+      <label for="custom-code-text">Snippet to type</label>
+      <textarea id="custom-code-text" class="custom-code-text" rows="7" maxlength="2500" required spellcheck="false" autocapitalize="off"></textarea>
+      <p class="small muted">Use any programming language. Tabs become four spaces, and KeyTrail saves only summary scores.</p>
+      <div class="dialog-actions"><button type="button" class="button" data-action="close-dialog">Cancel</button><button class="button primary" type="submit">Use code</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="commands-dialog" aria-labelledby="commands-title">
+    <div class="dialog-heading"><h2 id="commands-title">Keyboard commands</h2><button type="button" class="icon-button" data-action="close-dialog" aria-label="Close commands">×</button></div>
+    <div class="command-list">
+      <button type="button" class="button" data-action="command-type">Focus the typing field <kbd>Enter</kbd></button>
+      <button type="button" class="button" data-action="command-restart">Restart the current passage <kbd>Esc</kbd></button>
+      <button type="button" class="button" data-action="command-new">Load new text <kbd>Alt + N</kbd></button>
+      <button type="button" class="button" data-action="command-focus">Toggle focus mode <kbd>Alt + F</kbd></button>
+    </div>
+  </dialog>
+</body>
+</html>
