@@ -1,0 +1,44 @@
+.feedback-inbox { margin-top: 18px; }
+.feedback-inbox-folders { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.feedback-inbox-folders [aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+.feedback-inbox .feedback-delete:not(:disabled) { color: var(--error); }
+.feedback-inbox-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 12px;
+}
+.feedback-inbox-filters label { display: grid; gap: 6px; color: var(--muted); font-size: .88rem; }
+.feedback-inbox-filters select {
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.feedback-inbox-controls, .feedback-inbox-actions, .feedback-inbox-pages {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.feedback-inbox-controls { justify-content: space-between; margin-top: 18px; }
+.feedback-inbox-pages { justify-content: flex-end; margin-top: 12px; }
+.feedback-inbox .button { white-space: normal; }
+.feedback-inbox .button:disabled { opacity: .55; }
+.feedback-check { display: inline-flex; align-items: flex-start; gap: 8px; line-height: 1.5; }
+.feedback-check input { flex: none; margin-top: .26em; accent-color: var(--accent); }
+.feedback-inbox-list, .why-feedback-list { list-style: none; margin: 12px 0 0; padding: 0; }
+.feedback-inbox-list li { border-top: 1px solid var(--line); padding-block: 14px; }
+.feedback-inbox-list p { margin: 6px 0 0; }
+.feedback-inbox-message, .why-feedback-list blockquote { overflow-wrap: anywhere; white-space: pre-wrap; }
+.why-feedback-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.why-feedback-list li { padding: clamp(16px, 2.3vw, 30px); background: var(--panel); border: 1px solid var(--line); }
+.why-feedback-list blockquote { margin: 12px 0 0; color: var(--ink); line-height: 1.55; }
+.why-feedback-rating { font: 600 .85rem var(--mono); color: var(--accent); }

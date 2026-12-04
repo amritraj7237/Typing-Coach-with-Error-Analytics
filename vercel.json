@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "flask",
+  "regions": ["syd1"],
+  "buildCommand": "python scripts/prepare_vercel.py",
+  "functions": {
+    "app.py": {
+      "includeFiles": "dist/index.html",
+      "maxDuration": 30
+    }
+  }
+}
